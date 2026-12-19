@@ -83,7 +83,7 @@ export async function build() {
   const rows = L.keys.rows.map(r => r.split(" ").map(t => { const [k, w] = t.split(":"); return { k, w: +(w ?? 1) }; })), cols = rows[0].reduce((n, c) => n + c.w, 0);
   const kw = (L.keys.w - (cols - 1) * L.keys.gap) / cols, kh = (L.keys.h - (rows.length - 1) * L.keys.gap) / rows.length, zones = [];
   rows.forEach((row, ri) => { let cx = L.keys.x; row.forEach(c => { const w = c.w * kw + (c.w - 1) * L.keys.gap, y = L.keys.y + ri * (kh + L.keys.gap), tone = TONE[c.k] ?? "sky";
-    add(keycap(w, kh, 10.5), plastic(COLORS[tone]), cx + w / 2, y + kh / 2, 0.4);
+    add(keycap(w, kh, 10.5), plastic(new THREE.Color(COLORS[tone]).multiplyScalar(window.DOWN ? 0.93 : 1)), cx + w / 2, y + kh / 2, 0.4 - (window.DOWN || 0));   // DOWN: all keys pushed in by that much, and a little darker
     zones.push({ k: c.k, x: cx, y, w, h: kh }); cx += w + L.keys.gap; }); });
   // the knob: a drum with a rounded edge, a blue ring let into its top, and its sign
   const prof = [[0, 0], [L.knob.r, 0], [L.knob.r, 12.5], [L.knob.r - 0.4, 13.8], [L.knob.r - 1.3, 14.9], [L.knob.r - 2.8, 15.6], [L.knob.r - 4.6, 16], [0, 16]].map(([r, z]) => new THREE.Vector2(r, z));
